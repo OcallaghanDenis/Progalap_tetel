@@ -89,8 +89,8 @@ Uf: // Utófeltétel
 
 ### Összegzés
 
-Ezt az algoritmust akkor alkalmazzuk, amikor több elem összegét szeretnénk meghatározni.
-**Sablon:**
+Ezt az algoritmust akkor alkalmazzuk, amikor több elem összegét szeretnénk meghatározni.  
+**Sablon:**  
 **Specifikáció**
 ```
 Be: elemszám∈N, elemek∈H[1..elemszám]
