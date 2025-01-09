@@ -1,4 +1,3 @@
-# Progalap_tetel
 # Programozási tételek
 
 **Általános implementáció:** https://github.com/BK-Chris/ProgalapSeged
@@ -145,6 +144,7 @@ int Osszegzes(ref int[] elemek)
 ## Megszámolás
 Ezt az algoritmust akkor alkalmazzuk, amikor össze szeretnénk gyűjteni hány darab valamilyen(T) tulajdonságú elem van például egy tömbben.
 **Sablon:**
+```
 **Specifikáció**
 ```
 
@@ -152,6 +152,7 @@ Ezt az algoritmust akkor alkalmazzuk, amikor össze szeretnénk gyűjteni hány 
 **Pszeudokód**
 ```
 
+```
 ```
 **Példa:** Hányszor fagyott a hőmérsékleti adatok alapján?
 **Specifikáció**  [LINK](https://tinyurl.com/ycxf8xky)
