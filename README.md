@@ -146,7 +146,7 @@ Ezt az algoritmust akkor alkalmazzuk, amikor össze szeretnénk gyűjteni hány 
 
 
 **Sablon:**
-
+<br></br>
 
 **Specifikáció**
 ```
