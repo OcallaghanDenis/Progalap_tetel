@@ -142,7 +142,7 @@ int Osszegzes(ref int[] elemek)
 ```
 ---
 ## Megszámolás
-Ezt az algoritmust akkor alkalmazzuk, amikor össze szeretnénk gyűjteni hány darab valamilyen(T) tulajdonságú elem van például egy tömbben. 
+Ezt az algoritmust akkor alkalmazzuk, amikor össze szeretnénk gyűjteni hány darab valamilyen(T) tulajdonságú elem van például egy tömbben.<br> 
 **Sablon**:
 **Specifikáció**
 ```
