@@ -102,7 +102,7 @@ Uf: össz=SZUMMA(i=1..elemszám, elemek[i])
 ```
 össz := 0
 Ciklus i=1-től elemszám-ig
-össz := össz + elemek[i]
+  össz := össz + elemek[i]
 Ciklus vége
 ```
 **Példa:** Hány gyerek jár egy iskolában, ha tudjuk az osztályok létszámát?
@@ -156,7 +156,7 @@ Uf: db=DARAB(i=1..elemszám, T(elemek[i]))
 ```
 db := 0
 Ciklus i=1-től elemszám-ig
-Ha T(elemek[i]) akkor db := db + 1
+  Ha T(elemek[i]) akkor db := db + 1
 Ciklus vége
 ```
 **Példa:** Hányszor fagyott a hőmérsékleti adatok alapján?
@@ -196,16 +196,25 @@ for (int i = 0; i < elemek.Length; i++)
 return darab;
 ```
 ---
-## Maximum kiválasztás
-Gyakran kell a maximum illetve minimum érték programozás során, ezekkel az algoritmusokkal tudjuk megtalálni őket. A maximum és minimum kiválasztás között csak a logikai feltétel a különbség. Néha az index-re (a tömbnek a hányadik elemére), néha pedig az értékére vagy mindkettőre, algoritmuson nem változtat csak a kimeneten.
-**Sablon:**
-**Specifikáció**
+## Maximumkiválasztás
+Gyakran kell a maximum illetve minimum érték programozás során, ezekkel az algoritmusokkal tudjuk megtalálni őket. A maximum és minimum kiválasztás között csak a logikai feltétel a különbség. Néha az index-re (a tömbnek a hányadik elemére), néha pedig az értékére vagy mindkettőre, algoritmuson nem változtat csak a kimeneten.  
+**Sablon:**  
+**Specifikáció**  
 ```
-
+Be: elemszám∈N, elemek∈H[1..elemszám]
+Ki: maxind∈Z, maxért∈H
+Ef: elemszám > 0
+Uf: (maxind,maxért)=MAX(i=1..elemszám, elemek[i])
 ```
 **Pszeudokód**
 ```
-
+maxért := elemek[1]; maxind := 1
+Ciklus i=2-től elemszám-ig
+  Ha elemek[i] > maxért akkor
+    maxért := elemek[i]
+    maxind := i
+  Elágazás vége
+Ciklus vége
 ```
 **Példa:** Mennyi a legalacsonyabb illetve legmagasabb ember magassága?
 **Specifikáció** [LINK](https://tinyurl.com/3asmfjnb)
@@ -248,11 +257,20 @@ return maxErtek;
 **Sablon:**
 **Specifikáció**
 ```
-
+Be: elemszám∈N, elemek∈H[1..elemszám]
+Ki: minind∈Z, minért∈H
+Ef: elemszám > 0
+Uf: (minind,minért)=MIN(i=1..elemszám, elemek[i])
 ```
 **Pszeudokód**
 ```
-
+minért := elemek[1]; minind := 1
+Ciklus i=2-től elemszám-ig
+  Ha elemek[i] < minért akkor
+    minért := elemek[i]
+    minind := i
+  Elágazás vége
+Ciklus vége
 ```
 **Specifikáció** [LINK](https://tinyurl.com/3mu5zm4b)
 ```
@@ -292,15 +310,32 @@ return minErtek;
 ```
 ---
 ## Feltételes maximum keresés
-Ez az algoritmus gyakorlatilag a keresés illetve maximum kiválasztás kombinációja.
-**Sablon:**
-**Specifikáció**
+Ez az algoritmus gyakorlatilag a keresés illetve maximum kiválasztás kombinációja.  
+**Sablon:**  
+**Specifikáció**  
 ```
-
+Be: elemszám∈N, elemek∈H[1..elemszám], T:H->L
+Ki: van∈L, maxind∈Z, maxért∈H
+Ef: -
+Uf: (van,maxind,maxért)=MAXHA(i=1..elemszám,elemek[i],T(elemek[i])
 ```
 **Pszeudokód**
 ```
-
+van := hamis
+Ciklus i=1-től elemszám-ig
+  Ha T(elemek[i]) akkor
+    Ha van akkor
+      Ha elemek[i]>elemek[maxind] akkor
+        maxind := i
+        maxért := elemek[i]
+  Elágazás vége
+különben
+    van := igaz
+    maxind := i
+    maxért := elemek[i]
+    Elágazás vége
+  Elágazás vége
+Ciklus vége
 ```
 **Példa:** Adjuk meg a legmelegebb fagyos napot.
 **Specifikáció** [LINK](https://tinyurl.com/2knb52vp)
@@ -365,15 +400,23 @@ return (van, maxind, maxert);
 ```
 ---
 ## Keresés
-Kereséskor általában az indexre vagyunk kíváncsiak és a legtöbb nyelvben ha nincs érték -1 érték szokott lenni a visszatérési érték. Specifikációban készítő egy logika (van/nincs) és az indexet adja vissza.
-**Sablon:**
-**Specifikáció**
+Kereséskor általában az indexre vagyunk kíváncsiak és a legtöbb nyelvben ha nincs érték -1 érték szokott lenni a visszatérési érték. Specifikációban készítő egy logika (van/nincs) és az indexet adja vissza.  
+**Sablon:**  
+**Specifikáció**  
 ```
-
+Be: elemszám∈N, elemek∈H[1..elemszám], T:H->L
+Ki: van∈L, ind∈Z
+Ef: -
+Uf: (van,ind)=KERES(i=1..elemszám,T(elemek[i]))
 ```
 **Pszeudokód**
 ```
-
+i := 1
+Ciklus amíg i<=elemszám és nem T(elemek[i])
+  i := i + 1
+Ciklus vége
+van := i <= elemszám
+Ha van akkor ind := i 
 ```
 **Példa:** Volt-e 20C° a korábbi hőmérsékleti adatainkban?
 **Specifikáció** [LINK](https://tinyurl.com/mryw2srf)
@@ -423,10 +466,18 @@ return (van, index);
 **Sablon:**
 **Specifikáció**
 ```
-
+Be: elemszám∈N, elemek∈H[1..elemszám], T:H->L
+Ki: van∈L
+Ef: -
+Uf: van=VAN(i=1..elemszám,T(elemek[i]))
 ```
 **Pszeudokód**
 ```
+i := 1
+Ciklus amíg i <= elemszám és nem T(elemek[i])
+  i := i + 1
+Ciklus vége
+van := i <= elemszám
 
 ```
 **Példa:** Döntsük el hogy 7417 prímszám-e!
@@ -472,10 +523,18 @@ return (i > szamGyoke);
 **Sablon:**
 **Specifikáció**
 ```
-
+Be: elemszám∈N, elemek∈H[1..elemszám], T:H->L
+Ki: mind∈L
+Ef: -
+Uf: mind=MIND(i=1..elemszám,T(elemek[i]))
 ```
 **Pszeudokód**
 ```
+i := 1
+Ciklus amíg i <= elemszám és T(elemek[i])
+  i := i + 1
+Ciklus vége
+mind := i > elemszám
 
 ```
 **Példa:** Maradva az előző prímes példánál, döntsük el hogy egy tömb elemei mind prímszám-e vagy sem!
@@ -536,11 +595,18 @@ Kiválasztásnál ***tudjuk***, hogy létezik az elem, ezért előfeltétel, hog
 **Sablon:**
 **Specifikáció**
 ```
-
+Be: elemszám∈N, elemek∈H[1..elemszám], T:H->L
+Ki: ind∈Z
+Ef: létezik i∈[1..elemszám]:(T(elemek[i]))
+Uf: ind=KIVÁLASZT(i>=1,T(elemek[i]))
 ```
 **Pszeudokód**
 ```
-
+i := 1
+Ciklus amíg nem T(elemek[i])
+  i := i + 1
+Ciklus vége
+ind := i 
 ```
 **Példa:** Magyarkártyáknál kíváncsiak vagyunk egy adott kártya értékére.
 **Specifikáció** [LINK](https://tinyurl.com/yz56hxh6)
@@ -582,14 +648,20 @@ else
 `Megj.: Fontos meggyőződni arról, hogy létezik-e a kért elem, különben IndexOutOfRangeException-t dob a programunk!`
 
 ---
-## Másolás
-**Sablon:**
+## Másolás  
+**Sablon:**  
 **Specifikáció**
 ```
-
+Be: elemszám∈N, elemek∈H1[1..elemszám], f:H1->H2
+Ki: fvelemek∈H2[1..elemszám]
+Ef: -
+Uf: fvelemek=MÁSOL(i=1..elemszám, f(elemek[i]))
 ```
 **Pszeudokód**
 ```
+Ciklus i=1-től elemszám-ig
+  fvelemek[i] := f(elemek[i])
+Ciklus vége
 
 ```
 **Példa:** Szeretnénk a hőmérsékleti adatainkat át konvertálni C° -ból F°-be.
@@ -631,11 +703,20 @@ return homF;
 **Sablon:**
 **Specifikáció**
 ```
-
+Be: elemszám∈N, elemek∈H[1..elemszám], T:H->L
+Ki: db∈N, kivindexek∈N[1..db]
+Ef: -
+Uf:(db,kivindexek)=KIVÁLOGAT(i=1..elemszám,T(elemek[i]),i)
 ```
 **Pszeudokód**
 ```
-
+db := 0
+Ciklus i=1-től elemszám-ig
+  Ha T(elemek[i]) akkor
+    db := db + 1
+    kivindexek[db] := i
+  Elágazás vége
+Ciklus vég
 ```
 **Példa:** Válogassuk ki a 20C° nagyobb értékeket egy másik tömbbe!
 **Specifikáció** [LINK](https://tinyurl.com/4uveverm)
