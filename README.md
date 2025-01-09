@@ -1,4 +1,4 @@
-# Programozási tételek
+v # Programozási tételek
 
 **Általános implementáció:** https://github.com/BK-Chris/ProgalapSeged
 
@@ -88,7 +88,6 @@ Uf: // Utófeltétel
 ## Alapvető programozási tételek
 
 ### Összegzés
-
 Ezt az algoritmust akkor alkalmazzuk, amikor több elem összegét szeretnénk meghatározni.  
 **Sablon:**  
 **Specifikáció**
@@ -145,7 +144,7 @@ int Osszegzes(ref int[] elemek)
 ## Megszámolás
 Ezt az algoritmust akkor alkalmazzuk, amikor össze szeretnénk gyűjteni hány darab valamilyen(T) tulajdonságú elem van például egy tömbben.   
 **Sablon:**  
-**Specifikáció**  
+**Specifikáció**
 ```
 Be: elemszám∈N,
 elemek∈H[1..elemszám], T: H→L
@@ -201,7 +200,7 @@ return darab;
 ## Maximumkiválasztás
 Gyakran kell a maximum illetve minimum érték programozás során, ezekkel az algoritmusokkal tudjuk megtalálni őket. A maximum és minimum kiválasztás között csak a logikai feltétel a különbség. Néha az index-re (a tömbnek a hányadik elemére), néha pedig az értékére vagy mindkettőre, algoritmuson nem változtat csak a kimeneten.  
 **Sablon:**  
-**Specifikáció**  
+**Specifikáció**
 ```
 Be: elemszám∈N, elemek∈H[1..elemszám]
 Ki: maxind∈Z, maxért∈H
@@ -218,6 +217,7 @@ Ciklus i=2-től elemszám-ig
   Elágazás vége
 Ciklus vége
 ```
+---
 **Példa:** Mennyi a legalacsonyabb illetve legmagasabb ember magassága?
 **Specifikáció** [LINK](https://tinyurl.com/3asmfjnb)
 ```
@@ -255,8 +255,8 @@ for (int i = 1; i < emberek.Length; i++)
 }
 return maxErtek;
 ```
-### Minimum kiválasztás
-**Sablon:**
+### Minimum kiválasztás  
+**Sablon:**  
 **Specifikáció**
 ```
 Be: elemszám∈N, elemek∈H[1..elemszám]
@@ -274,6 +274,7 @@ Ciklus i=2-től elemszám-ig
   Elágazás vége
 Ciklus vége
 ```
+---
 **Specifikáció** [LINK](https://tinyurl.com/3mu5zm4b)
 ```
 Be: db∈N, emberek∈EMBER[1..db], EMBER=(nev:S x magassag:N)
@@ -314,7 +315,7 @@ return minErtek;
 ## Feltételes maximum keresés
 Ez az algoritmus gyakorlatilag a keresés illetve maximum kiválasztás kombinációja.  
 **Sablon:**  
-**Specifikáció**  
+**Specifikáció**
 ```
 Be: elemszám∈N, elemek∈H[1..elemszám], T:H->L
 Ki: van∈L, maxind∈Z, maxért∈H
@@ -339,6 +340,7 @@ különben
   Elágazás vége
 Ciklus vége
 ```
+---
 **Példa:** Adjuk meg a legmelegebb fagyos napot.
 **Specifikáció** [LINK](https://tinyurl.com/2knb52vp)
 ```
@@ -404,7 +406,7 @@ return (van, maxind, maxert);
 ## Keresés
 Kereséskor általában az indexre vagyunk kíváncsiak és a legtöbb nyelvben ha nincs érték -1 érték szokott lenni a visszatérési érték. Specifikációban készítő egy logika (van/nincs) és az indexet adja vissza.  
 **Sablon:**  
-**Specifikáció**  
+**Specifikáció**
 ```
 Be: elemszám∈N, elemek∈H[1..elemszám], T:H->L
 Ki: van∈L, ind∈Z
@@ -420,6 +422,7 @@ Ciklus vége
 van := i <= elemszám
 Ha van akkor ind := i 
 ```
+---
 **Példa:** Volt-e 20C° a korábbi hőmérsékleti adatainkban?
 **Specifikáció** [LINK](https://tinyurl.com/mryw2srf)
 ```
@@ -465,7 +468,7 @@ return (van, index);
 ```
 ---
 ## Eldöntés
-**Sablon:**
+**Sablon:**  
 **Specifikáció**
 ```
 Be: elemszám∈N, elemek∈H[1..elemszám], T:H->L
@@ -480,8 +483,8 @@ Ciklus amíg i <= elemszám és nem T(elemek[i])
   i := i + 1
 Ciklus vége
 van := i <= elemszám
-
 ```
+---
 **Példa:** Döntsük el hogy 7417 prímszám-e!
 **Specifikáció** [LINK](https://tinyurl.com/3rpzz49s)
 ```
@@ -522,7 +525,7 @@ return (i > szamGyoke);
 ```
 ---
 ### Mind eldöntés
-**Sablon:**
+**Sablon:**  
 **Specifikáció**
 ```
 Be: elemszám∈N, elemek∈H[1..elemszám], T:H->L
@@ -537,8 +540,8 @@ Ciklus amíg i <= elemszám és T(elemek[i])
   i := i + 1
 Ciklus vége
 mind := i > elemszám
-
 ```
+---
 **Példa:** Maradva az előző prímes példánál, döntsük el hogy egy tömb elemei mind prímszám-e vagy sem!
 **Specifikáció** [LINK](https://tinyurl.com/mrmkxff)
 ```
@@ -593,8 +596,8 @@ return mind;
 ```
 ---
 ## Kiválasztás
-Kiválasztásnál ***tudjuk***, hogy létezik az elem, ezért előfeltétel, hogy létezen az adott elem.
-**Sablon:**
+Kiválasztásnál ***tudjuk***, hogy létezik az elem, ezért előfeltétel, hogy létezen az adott elem.  
+**Sablon:**  
 **Specifikáció**
 ```
 Be: elemszám∈N, elemek∈H[1..elemszám], T:H->L
@@ -610,6 +613,7 @@ Ciklus amíg nem T(elemek[i])
 Ciklus vége
 ind := i 
 ```
+---
 **Példa:** Magyarkártyáknál kíváncsiak vagyunk egy adott kártya értékére.
 **Specifikáció** [LINK](https://tinyurl.com/yz56hxh6)
 ```
@@ -650,7 +654,7 @@ else
 `Megj.: Fontos meggyőződni arról, hogy létezik-e a kért elem, különben IndexOutOfRangeException-t dob a programunk!`
 
 ---
-## Másolás  
+## Másolás
 **Sablon:**  
 **Specifikáció**
 ```
@@ -664,8 +668,8 @@ Uf: fvelemek=MÁSOL(i=1..elemszám, f(elemek[i]))
 Ciklus i=1-től elemszám-ig
   fvelemek[i] := f(elemek[i])
 Ciklus vége
-
 ```
+---
 **Példa:** Szeretnénk a hőmérsékleti adatainkat át konvertálni C° -ból F°-be.
 **Specifikáció** [LINK](https://tinyurl.com/5n8u8jwt)
 ```
@@ -702,7 +706,7 @@ return homF;
 ```
 --
 ## Kiválogatás
-**Sablon:**
+**Sablon:**  
 **Specifikáció**
 ```
 Be: elemszám∈N, elemek∈H[1..elemszám], T:H->L
@@ -720,6 +724,7 @@ Ciklus i=1-től elemszám-ig
   Elágazás vége
 Ciklus vég
 ```
+---
 **Példa:** Válogassuk ki a 20C° nagyobb értékeket egy másik tömbbe!
 **Specifikáció** [LINK](https://tinyurl.com/4uveverm)
 ```
