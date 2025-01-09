@@ -144,15 +144,20 @@ int Osszegzes(ref int[] elemek)
 ## Megszámolás
 Ezt az algoritmust akkor alkalmazzuk, amikor össze szeretnénk gyűjteni hány darab valamilyen(T) tulajdonságú elem van például egy tömbben.
 **Sablon:**
-```
 **Specifikáció**
 ```
-
+Be: elemszám∈N,
+elemek∈H[1..elemszám], T: H→L
+Ki: db∈N
+Ef: -
+Uf: db=DARAB(i=1..elemszám, T(elemek[i]))
 ```
 **Pszeudokód**
 ```
-
-```
+db := 0
+Ciklus i=1-től elemszám-ig
+Ha T(elemek[i]) akkor db := db + 1
+Ciklus vége
 ```
 **Példa:** Hányszor fagyott a hőmérsékleti adatok alapján?
 **Specifikáció**  [LINK](https://tinyurl.com/ycxf8xky)
