@@ -105,6 +105,7 @@ Ciklus i=1-től elemszám-ig
   össz := össz + elemek[i]
 Ciklus vége
 ```
+---
 **Példa:** Hány gyerek jár egy iskolában, ha tudjuk az osztályok létszámát?
 **Specifikáció** [LINK](https://tinyurl.com/yfx8r9mx)
 ```
@@ -159,6 +160,7 @@ Ciklus i=1-től elemszám-ig
   Ha T(elemek[i]) akkor db := db + 1
 Ciklus vége
 ```
+---
 **Példa:** Hányszor fagyott a hőmérsékleti adatok alapján?
 **Specifikáció**  [LINK](https://tinyurl.com/ycxf8xky)
 ```
