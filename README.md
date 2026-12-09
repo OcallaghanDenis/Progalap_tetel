@@ -1,4 +1,4 @@
-v # Programozási tételek
+# Programozási tételek
 
 **Általános implementáció:** https://github.com/BK-Chris/ProgalapSeged
 
